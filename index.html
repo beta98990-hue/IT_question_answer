@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevQuiz — Programming Skills Test Platform</title>
+  <meta name="description" content="Dasturlash texnologiyalari bo'yicha bilimingizni sinab ko'ring. Frontend va Backend yo'nalishlari, 31 ta texnologiya, 50 ta savol." />
+  <meta name="keywords" content="dasturlash, test, quiz, frontend, backend, javascript, python, java, react" />
+  <meta property="og:title" content="DevQuiz — Programming Skills Test" />
+  <meta property="og:description" content="Professional dasturlash bilim testi platformasi" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'><rect width='28' height='28' rx='6' fill='%236366f1'/><path d='M7 9l6 5-6 5M15 19h6' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Asosiy menyu">
+  <div class="nav-container">
+    <a href="#" class="nav-logo" onclick="showPage('home'); return false;" aria-label="DevQuiz Bosh sahifa">
+      <div class="logo-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+          <path d="M4 8L10 14L4 20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14 18H24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="logo-text">DevQuiz</span>
+    </a>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Mavzuni o'zgartirish" title="Dark/Light rejim">
+        <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Mobil menyu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Navigation Drawer -->
+<div class="mobile-nav" id="mobileNav" aria-hidden="true">
+  <button class="mobile-nav-link" onclick="showPage('home'); toggleMenu();">
+    🏠 Bosh sahifa
+  </button>
+  <button class="mobile-nav-link" onclick="selectCategory('frontend'); toggleMenu();">
+    💻 Frontend Testlari (11 ta)
+  </button>
+  <button class="mobile-nav-link" onclick="selectCategory('backend'); toggleMenu();">
+    ⚙️ Backend Testlari (20 ta)
+  </button>
+</div>
+
+<!-- ========== HOME PAGE ========== -->
+<main id="page-home" class="page active">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <div class="hero-orb orb-3"></div>
+      <div class="grid-lines"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>Professional Programming Assessment</span>
+      </div>
+      <h1 class="hero-title">
+        Dasturlash bilimingizni <span class="gradient-text">sinab ko'ring</span>
+      </h1>
+      <p class="hero-desc">
+        31 ta texnologiya, har birida 50 ta professional savol. 
+        Frontend yoki Backend yo'nalishini tanlang va bilimingizni baholang.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">31</span>
+          <span class="stat-label">Texnologiya</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">1550</span>
+          <span class="stat-label">Savollar</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Daraja</span>
+        </div>
+      </div>
+      <div class="category-cards">
+        <button class="category-card frontend-card" onclick="selectCategory('frontend')" id="btn-frontend">
+          <div class="card-glow"></div>
+          <div class="card-icon" aria-hidden="true">
+            <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+              <rect x="4" y="8" width="40" height="32" rx="4" stroke="currentColor" stroke-width="2.5"/>
+              <path d="M14 22L20 28L14 34" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M24 34H34" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="9" cy="14" r="1.5" fill="currentColor"/>
+              <circle cx="14" cy="14" r="1.5" fill="currentColor"/>
+              <circle cx="19" cy="14" r="1.5" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="card-info">
+            <h2 class="card-title">Frontend</h2>
+            <p class="card-subtitle">11 texnologiya · UI/UX, Web</p>
+            <div class="card-tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">React</span>
+              <span class="tag">+8</span>
+            </div>
+          </div>
+          <div class="card-arrow" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </button>
+
+        <button class="category-card backend-card" onclick="selectCategory('backend')" id="btn-backend">
+          <div class="card-glow"></div>
+          <div class="card-icon" aria-hidden="true">
+            <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+              <rect x="4" y="6" width="40" height="12" rx="3" stroke="currentColor" stroke-width="2.5"/>
+              <rect x="4" y="24" width="40" height="12" rx="3" stroke="currentColor" stroke-width="2.5"/>
+              <circle cx="11" cy="12" r="2" fill="currentColor"/>
+              <circle cx="11" cy="30" r="2" fill="currentColor"/>
+              <path d="M18 12H36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M18 30H36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="card-info">
+            <h2 class="card-title">Backend</h2>
+            <p class="card-subtitle">20 texnologiya · Server, DB</p>
+            <div class="card-tags">
+              <span class="tag">Python</span>
+              <span class="tag">Java</span>
+              <span class="tag">Go</span>
+              <span class="tag">+17</span>
+            </div>
+          </div>
+          <div class="card-arrow" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER HOME -->
+  <footer class="home-footer">
+    <p>© 2024 DevQuiz · Professional Programming Assessment Platform</p>
+  </footer>
+</main>
+
+<!-- ========== TECHNOLOGY SELECTION PAGE ========== -->
+<div id="page-technologies" class="page" role="region" aria-label="Texnologiya tanlash">
+  <div class="page-container">
+    <div class="page-header">
+      <button class="back-btn" onclick="showPage('home')" aria-label="Bosh sahifaga qaytish">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        Orqaga
+      </button>
+      <div class="page-title-group">
+        <div class="page-badge" id="category-badge">Frontend</div>
+        <h2 class="page-title">Texnologiyani tanlang</h2>
+        <p class="page-subtitle">Qaysi texnologiyadan test topshirmoqchisiz?</p>
+      </div>
+    </div>
+
+    <div class="tech-grid" id="tech-grid">
+      <!-- JS bilan to'ldiriladi -->
+    </div>
+  </div>
+</div>
+
+<!-- ========== QUIZ PAGE ========== -->
+<div id="page-quiz" class="page" role="region" aria-label="Test sahifasi">
+  <div class="quiz-wrapper">
+    <!-- Quiz Header -->
+    <div class="quiz-header">
+      <div class="quiz-header-left">
+        <button class="back-btn" onclick="confirmExit()" aria-label="Testdan chiqish">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          Chiqish
+        </button>
+        <div class="quiz-tech-info">
+          <span class="quiz-tech-name" id="quiz-tech-name">HTML</span>
+          <span class="quiz-question-count" id="quiz-q-count">Savol 1 / 50</span>
+        </div>
+      </div>
+      <div class="quiz-header-right">
+        <div class="quiz-timer" id="quiz-timer" title="Sarflangan vaqt">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span id="timer-display">00:00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-section">
+      <div class="progress-info">
+        <span class="progress-text">Progress</span>
+        <span class="progress-percent" id="progress-percent">0%</span>
+      </div>
+      <div class="progress-bar-outer" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar-inner" id="progress-bar"></div>
+      </div>
+      <div class="question-dots" id="question-dots" aria-label="Savollar navigatsiyasi"></div>
+    </div>
+
+    <!-- Question Card -->
+    <div class="question-section">
+      <div class="question-card" id="question-card">
+        <!-- Dinamik render qilinadi -->
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="quiz-nav">
+      <button class="nav-btn prev-btn" id="prev-btn" onclick="navigateQuestion(-1)" disabled aria-label="Oldingi savol">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        Oldingi
+      </button>
+      <div class="nav-center">
+        <button class="skip-btn" onclick="skipQuestion()" aria-label="Savolni o'tkazib yuborish">O'tkazib yuborish</button>
+      </div>
+      <button class="nav-btn next-btn" id="next-btn" onclick="navigateQuestion(1)" aria-label="Keyingi savol">
+        Keyingi
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+    <div class="finish-section">
+      <button class="finish-btn" id="finish-btn" onclick="confirmFinish()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        Testni yakunlash
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== RESULT PAGE ========== -->
+<div id="page-result" class="page" role="region" aria-label="Natijalar sahifasi">
+  <div class="result-wrapper">
+    <!-- Celebration effect -->
+    <div class="confetti-container" id="confetti-container" aria-hidden="true"></div>
+
+    <div class="result-card">
+      <div class="result-header">
+        <div class="result-tech-badge" id="result-tech-badge">HTML</div>
+        <h2 class="result-title">Test yakunlandi!</h2>
+      </div>
+
+      <!-- Score Circle -->
+      <div class="score-circle-container">
+        <div class="score-circle" id="score-circle">
+          <svg class="score-svg" viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="score-bg-circle" cx="100" cy="100" r="85"/>
+            <circle class="score-progress-circle" id="score-progress" cx="100" cy="100" r="85"
+              stroke-dasharray="534" stroke-dashoffset="534"/>
+          </svg>
+          <div class="score-inner">
+            <span class="score-num" id="result-score">0</span>
+            <span class="score-total">/ 50</span>
+            <span class="score-percent" id="result-percent">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grade Badge -->
+      <div class="grade-badge-container">
+        <div class="grade-badge" id="grade-badge">
+          <span class="grade-icon" id="grade-icon">🏆</span>
+          <span class="grade-text" id="grade-text">A'lo</span>
+        </div>
+        <p class="grade-message" id="grade-message">Mukammal natija!</p>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="result-stats">
+        <div class="result-stat correct">
+          <div class="stat-icon">✓</div>
+          <div class="stat-value" id="res-correct">0</div>
+          <div class="stat-label">To'g'ri</div>
+        </div>
+        <div class="result-stat wrong">
+          <div class="stat-icon">✗</div>
+          <div class="stat-value" id="res-wrong">0</div>
+          <div class="stat-label">Noto'g'ri</div>
+        </div>
+        <div class="result-stat skipped">
+          <div class="stat-icon">—</div>
+          <div class="stat-value" id="res-skipped">0</div>
+          <div class="stat-label">O'tkazilgan</div>
+        </div>
+        <div class="result-stat time">
+          <div class="stat-icon">⏱</div>
+          <div class="stat-value" id="res-time">0:00</div>
+          <div class="stat-label">Vaqt</div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="result-actions">
+        <button class="action-btn primary-btn" onclick="retryQuiz()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.44"/>
+          </svg>
+          Qayta urinish
+        </button>
+        <button class="action-btn secondary-btn" onclick="showPage('technologies')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          Boshqa texnologiya
+        </button>
+        <button class="action-btn outline-btn" onclick="showPage('home')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          Bosh sahifa
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODALS ========== -->
+<!-- Confirm Exit Modal -->
+<div class="modal-overlay" id="exit-modal" role="dialog" aria-modal="true" aria-labelledby="exit-modal-title">
+  <div class="modal">
+    <div class="modal-icon warning" aria-hidden="true">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+    </div>
+    <h3 class="modal-title" id="exit-modal-title">Testdan chiqmoqchimisiz?</h3>
+    <p class="modal-text">Testni tark etsangiz, joriy natijalaringiz saqlanmaydi. Davom etmoqchimisiz?</p>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" onclick="closeModal('exit-modal')">Davom etish</button>
+      <button class="modal-btn confirm" onclick="exitQuiz()">Ha, chiqish</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Finish Modal -->
+<div class="modal-overlay" id="finish-modal" role="dialog" aria-modal="true" aria-labelledby="finish-modal-title">
+  <div class="modal">
+    <div class="modal-icon info" aria-hidden="true">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+      </svg>
+    </div>
+    <h3 class="modal-title" id="finish-modal-title">Testni yakunlash</h3>
+    <p class="modal-text" id="finish-modal-text">Hali javob berilmagan savollar bor. Testni yakunlashni xohlaysizmi?</p>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" onclick="closeModal('finish-modal')">Orqaga</button>
+      <button class="modal-btn confirm-success" onclick="finishQuiz()">Yakunlash</button>
+    </div>
+  </div>
+</div>
+
+<!-- Error/Info Toast -->
+<div class="toast" id="toast" role="alert" aria-live="assertive">
+  <div class="toast-icon">💡</div>
+  <span class="toast-text" id="toast-text">Xabar</span>
+</div>
+
+<script src="questions-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
